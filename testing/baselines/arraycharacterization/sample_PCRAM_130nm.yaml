@@ -1,0 +1,216 @@
+MemoryCell:
+  MemoryCellType: PCRAM (Phase-Change)
+  CellArea_F2: 9
+  CellArea_um2: 0.1521
+  AspectRatio: 1
+  R_on_KOhm: 1
+  R_off_MOhm: 1
+  ReadMode: Voltage-Sensing
+  ReadCurrent_uA: 40
+  ResetMode: Current
+  ResetVoltage_V: 0
+  ResetCurrent_uA: 300
+  ResetPulse_s: 4e-17
+  SetMode: Current
+  SetVoltage_V: 0
+  SetCurrent_uA: 150
+  SetPulse_s: 1.5e-16
+  AccessType: CMOS
+CacheDesign:
+  AccessMode: Normal
+  DesignTarget: Cache
+  OptimizationTarget: WriteEDP
+  Area:
+    Total_mm2: 0.7631336690117424
+    DataArray_mm2: 0.5450209672761952
+    TagArray_mm2: 0.2181127017355472
+  Timing:
+    CacheHitLatency_ns: 1.52924252098262
+    CacheMissLatency_ns: 0.9617604804341638
+    CacheWriteLatency_ns: 150.8916879290532
+    Reset:
+      PulseDuration_ns: 40
+    Set:
+      PulseDuration_ns: 150
+  Power:
+    CacheHitDynamicEnergy_nJ: 0.14025530985065587
+    CacheMissDynamicEnergy_nJ: 0.14025530985065587
+    CacheWriteDynamicEnergy_nJ: 7.8827083063939964
+    CacheTotalLeakagePower_mW: 26.64422567011664
+    CacheDataArrayLeakagePower_mW: 17.743672253486668
+    CacheTagArrayLeakagePower_mW: 8.900553416629972
+Capacity:
+  Value: 128
+  Unit: KB
+DataArray:
+  Configuration:
+    BankOrganization:
+      Rows: 4
+      Columns: 1
+      RowActivation: 1
+      TotalRows: 4
+      ColumnActivation: 1
+      TotalColumns: 1
+    MatOrganization:
+      Rows: 2
+      Columns: 2
+      RowActivation: 1
+      TotalRows: 2
+      ColumnActivation: 1
+      TotalColumns: 2
+      SubarrayRows: 64
+      SubarrayColumns: 1024
+    MuxLevels:
+      SenseampMux: 1
+      OutputLevel1Mux: 1
+      OutputLevel2Mux: 1
+      RowsPerSet: 1
+    LocalWire:
+      WireType: LocalAggressive
+      RepeaterType: NoRepeaters
+      LowSwing: No
+    GlobalWire:
+      WireType: GlobalAggressive
+      RepeaterType: NoRepeaters
+      LowSwing: No
+    BufferDesignStyle: LatencyOptimized
+  Results:
+    Area:
+      Total:
+        Height_um: 482.56
+        Width_um: 1129.4366861658555
+        Area_mm2: 0.5450209672761952
+      Mat:
+        Height_um: 120.64
+        Width_um: 1129.4366861658555
+        Area_mm2: 0.1362552418190488
+        Efficiency_percent: 29.262802566488705
+      Subarray:
+        Height_um: 60.32
+        Width_um: 555.7066666666666
+        Area_mm2: 0.03352022613333333
+        Efficiency_percent: 29.737345924667114
+      AreaEfficiency_percent: 29.262802566488705
+    Timing:
+      Read:
+        Latency_ns: 0.9934716878761073
+        TreeLatency_ns: 0.000947449468267308
+        MatLatency_ns: 0.99252423840784
+        PredecoderLatency_ns: 0.3431849519551293
+        SubarrayLatency_ns: 0.6493392864527106
+        RowDecoderLatency_ns: 0.5312221505601525
+        BitlineLatency_ns: 0.07500949489050987
+        SenseampLatency_ns: 0.017989152144521955
+        MuxLatency_ns: 0.020569806311166065
+        PrechargeLatency_ns: 0.14310801340798363
+      Reset:
+        Latency_ns: 40.89168792905321
+        TreeLatency_ns: 0.00047372473413013854
+        MatLatency_ns: 40.891214204319084
+        PulseDuration_ns: 40
+      Set:
+        Latency_ns: 150.8916879290532
+        TreeLatency_ns: 0.0004737247341433734
+        MatLatency_ns: 150.89121420431908
+        PulseDuration_ns: 150
+      ReadBandwidth_Bps: 61249845364.58957
+      WriteBandwidth_Bps: 106278375.60848552
+    Power:
+      Read:
+        DynamicEnergy_pJ: 96.03382149340783
+        TreeDynamicEnergy_pJ: 15.294282072252452
+        MatDynamicEnergy_pJ: 80.73953942115537
+        SubarrayDynamicEnergy_pJ: 80.13366070197745
+      Reset:
+        DynamicEnergy_pJ: 2470.486576706431
+        CellResetEnergy_pJ: 1282.9921432512008
+      Set:
+        DynamicEnergy_pJ: 2444.6894403745305
+        CellSetEnergy_pJ: 2402.9921432512
+      Leakage_mW: 17.743672253486668
+TagArray:
+  Configuration:
+    BankOrganization:
+      Rows: 4
+      Columns: 1
+      RowActivation: 1
+      TotalRows: 4
+      ColumnActivation: 1
+      TotalColumns: 1
+    MatOrganization:
+      Rows: 2
+      Columns: 2
+      RowActivation: 1
+      TotalRows: 2
+      ColumnActivation: 1
+      TotalColumns: 2
+      SubarrayRows: 32
+      SubarrayColumns: 576
+    MuxLevels:
+      SenseampMux: 2
+      OutputLevel1Mux: 1
+      OutputLevel2Mux: 1
+      RowsPerSet: 1
+    LocalWire:
+      WireType: LocalConservative
+      RepeaterType: NoRepeaters
+      LowSwing: No
+    GlobalWire:
+      WireType: GlobalConservative
+      RepeaterType: NoRepeaters
+      LowSwing: No
+    BufferDesignStyle: LatencyOptimized
+  Results:
+    Area:
+      Total:
+        Height_um: 312.93464701035504
+        Width_um: 696.9912210722064
+        Area_mm2: 0.2181127017355472
+      Mat:
+        Height_um: 78.23366175258876
+        Width_um: 696.9912210722064
+        Area_mm2: 0.0545281754338868
+        Efficiency_percent: 20.565567636856937
+      Subarray:
+        Height_um: 37.43999999999999
+        Width_um: 339.03999999999996
+        Area_mm2: 0.012693657599999998
+        Efficiency_percent: 22.08588957055215
+      AreaEfficiency_percent: 20.565567636856937
+    Timing:
+      Read:
+        Latency_ns: 0.9617604804341638
+        TreeLatency_ns: 0.0004542260293328382
+        MatLatency_ns: 0.961306254404831
+        PredecoderLatency_ns: 0.2864135686168382
+        SubarrayLatency_ns: 0.5295513278756401
+        RowDecoderLatency_ns: 0.44944582984732395
+        BitlineLatency_ns: 0.05507119843722822
+        SenseampLatency_ns: 0.017989152144521955
+        MuxLatency_ns: 0.007045147446565911
+        PrechargeLatency_ns: 0.07374710889209936
+      Reset:
+        Latency_ns: 40.73608651147883
+        TreeLatency_ns: 0.00022711301466579872
+        MatLatency_ns: 40.735859398464164
+        PulseDuration_ns: 40
+      Set:
+        Latency_ns: 150.73608651147882
+        TreeLatency_ns: 0.00022711301465918126
+        MatLatency_ns: 150.73585939846416
+        PulseDuration_ns: 150
+      ReadBandwidth_Bps: 29248773160.71576
+      WriteBandwidth_Bps: 29910379.36483549
+    Power:
+      Read:
+        DynamicEnergy_pJ: 44.22148835724805
+        TreeDynamicEnergy_pJ: 3.525644706623257
+        MatDynamicEnergy_pJ: 40.69584365062479
+        SubarrayDynamicEnergy_pJ: 33.15286506354772
+      Reset:
+        DynamicEnergy_pJ: 5429.365710815176
+        CellResetEnergy_pJ: 2883.6506419394814
+      Set:
+        DynamicEnergy_pJ: 5418.561532441921
+        CellSetEnergy_pJ: 5403.650641939482
+      Leakage_mW: 8.900553416629972

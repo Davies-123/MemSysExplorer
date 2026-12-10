@@ -1,0 +1,17 @@
+# macOS files
+.DS_Store
+
+# Python virtual environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# C++ compiled files
+*.o
+
+# Array Characterization executable
+tech/ArrayCharacterization/msxac
+
+# Generated simulation results
+tech/ArrayCharacterization/results/
+testing/msxac_results/
