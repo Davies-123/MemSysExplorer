@@ -1,0 +1,68 @@
+name: MemSysExplorer Regression Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Choose regression suite"
+        required: true
+        default: quick
+        type: choice
+        options:
+          - quick
+          - full
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: Numerical Regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install testing dependencies
+        run: python -m pip install pytest PyYAML
+
+      - name: Display compiler information
+        run: |
+          g++ --version
+          python --version
+
+      - name: Build MemSysExplorer simulator
+        run: |
+          make -C tech/ArrayCharacterization clean
+          make -C tech/ArrayCharacterization -j2
+
+      - name: Run numerical regression tests
+        env:
+          REGRESSION_SUITE: ${{ inputs.suite || 'quick' }}
+        run: |
+          if [ "$REGRESSION_SUITE" = "full" ]; then
+            echo "Running full 24-configuration regression suite"
+            bash testing/run_all_regression.sh
+          else
+            echo "Running quick 6-configuration regression suite"
+            bash testing/run_demo_regression.sh
+          fi
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-debug-logs
+          path: |
+            testing/msxac_results/
+            testing/current_outputs/
+          if-no-files-found: ignore
